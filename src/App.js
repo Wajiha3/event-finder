@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { FavoritesProvider } from './context/FavoritesContext';
+import Navbar from './components/Navbar';
+import HomePage from './pages/HomePage';
+import EventPage from './pages/EventPage';
+import EventDetailsPage from './pages/EventDetailsPage';
+import AboutPage from './pages/AboutPage';
+import MyAccountPage from './pages/MyAccountPage';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <FavoritesProvider>
+      <Router>
+        <div className="App min-h-screen bg-gray-50">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/events" element={<EventPage />} />
+            <Route path="/events/:id" element={<EventDetailsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/my-account" element={<MyAccountPage />} />
+          </Routes>
+        </div>
+      </Router>
+    </FavoritesProvider>
   );
 }
 
